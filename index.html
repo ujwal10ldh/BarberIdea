@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXEGROOM — Premium Barber Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg:        #080807;
+            --bg-raised: #101010;
+            --surface:   rgba(20, 20, 18, 0.72);
+            --surface-hover: rgba(28, 28, 24, 0.92);
+            --gold:      #C9A84C;
+            --gold-dim:  rgba(201, 168, 76, 0.12);
+            --gold-glow: rgba(201, 168, 76, 0.22);
+            --cream:     #F2EFE6;
+            --muted:     #7A7870;
+            --border:    rgba(255,255,255,0.07);
+            --border-gold: rgba(201,168,76,0.28);
+            --success:   #4DB37E;
+            --error:     #E05555;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body:    'DM Sans', sans-serif;
+            --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+            --t:         0.35s var(--ease);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--cream);
+            font-family: var(--font-body);
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #2a2a26; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ── TYPE ────────────────────────────────────── */
+        h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.02em; line-height: 1.15; }
+
+        .gold-text { color: var(--gold); }
+
+        .display-heading {
+            font-size: clamp(44px, 6vw, 72px);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        /* ── LAYOUT ──────────────────────────────────── */
+        .wrap { max-width: 1260px; margin: 0 auto; padding: 0 28px; }
+
+        /* ── GLASS ───────────────────────────────────── */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 16px;
+            transition: border-color var(--t), background var(--t), transform var(--t);
+        }
+
+        /* ── BUTTONS ─────────────────────────────────── */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 13px 26px; border-radius: 100px;
+            font-family: var(--font-body); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: var(--t); text-decoration: none; border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #1a1508;
+            box-shadow: 0 2px 16px var(--gold-glow);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 22px var(--gold-glow); filter: brightness(1.08); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { border-color: var(--border-gold); background: var(--gold-dim); }
+
+        /* ── NAV ─────────────────────────────────────── */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 900;
+            background: rgba(8,8,7,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); padding: 18px 0;
+        }
+
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+
+        .logo {
+            font-family: var(--font-display); font-size: 22px; font-weight: 600;
+            letter-spacing: 3px; color: var(--cream); text-decoration: none;
+            cursor: pointer;
+        }
+        .logo em { color: var(--gold); font-style: normal; }
+
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--muted);
+            text-decoration: none; cursor: pointer; transition: color var(--t);
+            letter-spacing: 0.04em;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        /* ── HERO ─────────────────────────────────────── */
+        .hero {
+            padding: 180px 0 110px;
+            background: radial-gradient(ellipse 80% 50% at 50% -10%, #1c1709 0%, var(--bg) 65%);
+            position: relative; overflow: hidden; text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 600px; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.4;
+        }
+
+        .hero-tag {
+            display: inline-block; font-size: 11px; font-weight: 500;
+            letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+            border: 1px solid var(--border-gold); padding: 6px 18px; border-radius: 100px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 { margin-bottom: 22px; color: var(--cream); }
+        .hero h1 em { color: var(--gold); font-style: italic; }
+
+        .hero-sub {
+            font-size: 17px; color: var(--muted); font-weight: 300;
+            max-width: 520px; margin: 0 auto 44px; line-height: 1.65;
+        }
+
+        .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+        /* ── DISCOVERY ───────────────────────────────── */
+        .discovery { padding: 80px 0 100px; }
+
+        .section-label {
+            font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 6px; display: block;
+        }
+        .section-heading { font-size: clamp(28px, 3.5vw, 40px); font-weight: 400; margin-bottom: 40px; }
+
+        .search-bar {
+            display: flex; flex-direction: column; gap: 16px;
+            background: rgba(14,14,12,0.7); border: 1px solid var(--border);
+            padding: 20px; border-radius: 20px; margin-bottom: 36px;
+            backdrop-filter: blur(16px);
+        }
+
+        .search-bar input {
+            background: rgba(0,0,0,0.45); border: 1px solid var(--border);
+            padding: 14px 18px; border-radius: 12px; color: var(--cream);
+            font-family: var(--font-body); font-size: 14px; outline: none; width: 100%;
+            transition: border-color var(--t);
+        }
+        .search-bar input::placeholder { color: var(--muted); }
+        .search-bar input:focus { border-color: var(--border-gold); }
+
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .chip {
+            padding: 7px 18px; border-radius: 100px;
+            border: 1px solid var(--border); font-size: 13px; font-weight: 500;
+            color: var(--muted); cursor: pointer; transition: var(--t);
+            background: transparent;
+        }
+        .chip:hover { border-color: var(--border-gold); color: var(--cream); }
+        .chip.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+        .barber-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .barber-card { overflow: hidden; cursor: pointer; }
+        .barber-card:hover { border-color: var(--border-gold); transform: translateY(-4px); background: var(--surface-hover); }
+
+        .card-cover {
+            height: 200px; background-size: cover; background-position: center;
+            position: relative;
+        }
+        .card-cover::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(8,8,7,0.7));
+        }
+
+        .availability-dot {
+            position: absolute; top: 16px; right: 16px; z-index: 2;
+            background: rgba(8,8,7,0.75); border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: 100px; font-size: 11px;
+            display: flex; align-items: center; gap: 6px; color: var(--cream);
+        }
+        .availability-dot::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--success); display: block;
+        }
+
+        .card-body { padding: 22px; }
+        .card-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+        .card-name { font-size: 19px; font-family: var(--font-display); font-weight: 600; margin-bottom: 4px; }
+        .card-specialty { font-size: 12px; color: var(--gold); font-weight: 500; letter-spacing: 0.05em; }
+
+        .rating {
+            font-size: 12px; font-weight: 600; color: var(--gold);
+            background: var(--gold-dim); border: 1px solid var(--border-gold);
+            padding: 4px 10px; border-radius: 8px;
+        }
+
+        .card-footer { display: flex; align-items: center; justify-content: space-between; }
+        .card-price-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+        .card-price { font-size: 20px; font-weight: 600; margin-top: 2px; }
+
+        /* ── AUTH ────────────────────────────────────── */
+        .auth-view {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 120px 0 60px;
+        }
+
+        .auth-card {
+            max-width: 420px; width: 100%; margin: 0 auto;
+            padding: 40px;
+        }
+
+        .auth-heading { font-size: 32px; font-weight: 400; margin-bottom: 6px; }
+        .auth-sub { font-size: 14px; color: var(--muted); margin-bottom: 30px; }
+
+        .auth-tabs {
+            display: flex; border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+        .auth-tab {
+            flex: 1; text-align: center; padding: 10px;
+            font-size: 14px; font-weight: 500; color: var(--muted);
+            cursor: pointer; background: none; border: none;
+            transition: color var(--t);
+        }
+        .auth-tab.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
+
+        .field { margin-bottom: 18px; }
+        .field label { display: block; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
+
+        .field input, .field select {
+            width: 100%; background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border); padding: 13px 16px;
+            border-radius: 10px; color: var(--cream);
+            font-family: var(--font-body); font-size: 14px; outline: none;
+            transition: border-color var(--t); appearance: none;
+        }
+        .field input::placeholder { color: var(--muted); }
+        .field input:focus, .field select:focus { border-color: var(--border-gold); }
+
+        /* ── DASHBOARD ───────────────────────────────── */
+        .dashboard { padding: 100px 0 80px; min-height: 100vh; }
+
+        .db-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+
+        .db-sidebar { padding: 24px; height: fit-content; }
+
+        .db-identity { padding-bottom: 20px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+        .db-identity-name { font-family: var(--font-display); font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+
+        .role-badge {
+            display: inline-block; font-size: 10px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 3px 10px; border-radius: 100px;
+        }
+        .role-customer { background: rgba(0,122,255,0.12); color: #5ea0f5; }
+        .role-barber   { background: var(--gold-dim);     color: var(--gold); }
+        .role-support  { background: rgba(160,90,220,0.12); color: #b47fe0; }
+
+        .sidebar-item {
+            padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 500;
+            color: var(--muted); cursor: pointer; transition: var(--t);
+        }
+        .sidebar-item.active, .sidebar-item:hover { color: var(--gold); background: var(--gold-dim); }
+
+        .db-main { display: flex; flex-direction: column; gap: 24px; }
+
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+        .stat-card { padding: 22px; }
+        .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+        .stat-value { font-size: 30px; font-weight: 600; color: var(--cream); margin-top: 6px; font-family: var(--font-display); }
+
+        .data-panel { padding: 24px; }
+        .data-panel-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+
+        .booking-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .booking-row:last-child { border-bottom: none; }
+
+        .booking-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+        .booking-detail { font-size: 12px; color: var(--muted); }
+
+        .booking-time { font-size: 13px; color: var(--gold); font-weight: 600; display: block; text-align: right; margin-bottom: 4px; }
+        .booking-status {
+            font-size: 11px; background: rgba(77,179,126,0.1);
+            color: var(--success); padding: 3px 8px; border-radius: 100px;
+        }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+        .empty-state p { margin-top: 8px; }
+
+        /* ── MODAL ───────────────────────────────────── */
+        .modal-bg {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.88); backdrop-filter: blur(18px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-bg.open { opacity: 1; pointer-events: auto; }
+
+        .modal { max-width: 820px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+
+        .modal-close {
+            position: absolute; top: 16px; right: 16px; z-index: 10;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+            color: var(--cream); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 16px; transition: var(--t);
+        }
+        .modal-close:hover { background: rgba(255,255,255,0.12); }
+
+        .modal-cover {
+            height: 230px; background-size: cover; background-position: center;
+            border-radius: 16px 16px 0 0; position: relative;
+        }
+        .modal-cover::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+            background: linear-gradient(to top, var(--bg-raised), transparent);
+            border-radius: 0;
+        }
+
+        .modal-cover-meta {
+            position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 28px;
+            display: flex; justify-content: space-between; align-items: flex-end; z-index: 2;
+        }
+        .modal-cover-name { font-size: 28px; font-family: var(--font-display); font-weight: 600; }
+        .modal-cover-specialty { font-size: 13px; color: var(--gold); margin-top: 2px; }
+
+        .modal-body { padding: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+
+        .modal-about-label { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
+        .modal-about-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+        .service-row {
+            padding: 14px 16px; border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; margin-bottom: 8px;
+            transition: background var(--t), border-color var(--t);
+        }
+        .service-row:hover { background: rgba(255,255,255,0.03); }
+        .service-row.selected { background: var(--gold-dim); border-color: var(--border-gold); }
+
+        .service-check {
+            width: 18px; height: 18px; border-radius: 5px;
+            border: 1.5px solid var(--border); margin-right: 12px; flex-shrink: 0;
+            transition: var(--t);
+        }
+        .service-row.selected .service-check {
+            background: var(--gold); border-color: var(--gold);
+        }
+
+        .service-name { font-size: 14px; font-weight: 500; }
+        .service-price { font-size: 14px; font-weight: 600; color: var(--gold); flex-shrink: 0; }
+
+        .total-row { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 12px; }
+        .total-label { font-size: 12px; color: var(--muted); }
+        .total-amount { font-size: 22px; font-weight: 600; font-family: var(--font-display); }
+
+        /* ── BOOKING WIZARD ──────────────────────────── */
+        .wizard { display: none; padding: 28px; }
+        .wizard.active { display: block; }
+
+        .wizard-title { font-size: 24px; font-family: var(--font-display); color: var(--gold); margin-bottom: 24px; }
+
+        .wizard-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+
+        .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; margin-bottom: 24px; }
+
+        .slot {
+            padding: 12px 8px; border-radius: 10px; text-align: center;
+            font-size: 13px; font-weight: 500; cursor: pointer;
+            border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+            transition: var(--t); color: var(--cream);
+        }
+        .slot:hover { border-color: var(--border-gold); background: var(--gold-dim); }
+        .slot.selected { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
+
+        /* ── TOASTS ──────────────────────────────────── */
+        .toast-stack {
+            position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+            display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(12,12,10,0.96); border-left: 3px solid var(--gold);
+            padding: 14px 20px; border-radius: 8px; color: var(--cream);
+            font-size: 13px; font-weight: 500; box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+            display: flex; align-items: center; gap: 10px; pointer-events: auto;
+            animation: toastIn 0.3s var(--ease) forwards;
+        }
+        .toast.error { border-left-color: var(--error); }
+
+        @keyframes toastIn {
+            from { transform: translateX(110%); opacity: 0; }
+            to   { transform: translateX(0);    opacity: 1; }
+        }
+
+        .toast-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+        /* ── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 900px) {
+            .db-layout { grid-template-columns: 1fr; }
+            .modal-body { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="wrap nav-inner">
+        <a class="logo" onclick="goTo('home')">LUXE<em>GROOM</em></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="goTo('home')">Home</a></li>
+            <li><a onclick="goTo('discovery')">Barbers</a></li>
+        </ul>
+        <div class="nav-actions" id="navActions"></div>
+    </div>
+</nav>
+
+<!-- VIEWS -->
+<main id="main">
+
+    <!-- HOME -->
+    <div id="viewHome" class="view">
+        <section class="hero">
+            <div class="wrap">
+                <span class="hero-tag">Premium Grooming · Mumbai & Beyond</span>
+                <h1 class="display-heading">The barber you've been <em>looking for.</em></h1>
+                <p class="hero-sub">Discover skilled barbers near you, browse their work, and book a session — all in one place.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-gold" onclick="goTo('discovery')">Find a Barber</button>
+                    <button class="btn btn-ghost" onclick="authMode('signup')">Create Account</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- DISCOVERY -->
+    <div id="viewDiscovery" class="view" style="display:none;">
+        <section class="discovery">
+            <div class="wrap">
+                <span class="section-label">Our Artisans</span>
+                <h2 class="section-heading">Top-rated studios</h2>
+
+                <div class="search-bar">
+                    <input id="searchInput" type="text" placeholder="Search by name or specialty…" oninput="filterBarbers()">
+                    <div class="chips">
+                        <button class="chip active" id="chipAll" onclick="setChip('all')">All</button>
+                        <button class="chip" id="chipOpen" onclick="setChip('open')">Available Now</button>
+                    </div>
+                </div>
+
+                <div class="barber-grid" id="barberGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- AUTH -->
+    <div id="viewAuth" class="view" style="display:none;">
+        <div class="auth-view">
+            <div class="wrap" style="width:100%">
+                <div class="panel auth-card">
+                    <h2 class="auth-heading">Welcome back.</h2>
+                    <p class="auth-sub" id="authSub">Sign in to book your next appointment.</p>
+
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="tabLogin" onclick="authMode('login')">Sign In</button>
+                        <button class="auth-tab" id="tabSignup" onclick="authMode('signup')">Create Account</button>
+                    </div>
+
+                    <form id="authForm" onsubmit="submitAuth(event)">
+                        <div class="field">
+                            <label>Email</label>
+                            <input id="authEmail" type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label>Password</label>
+                            <input id="authPassword" type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="field" id="roleField" style="display:none;">
+                            <label>I am a…</label>
+                            <select id="authRole">
+                                <option value="customer">Customer — book appointments</option>
+                                <option value="barber">Barber — manage my queue</option>
+                                <option value="support">Support — platform audit</option>
+                            </select>
+                        </div>
+                        <div class="field" id="nameField" style="display:none;">
+                            <label>Name / Studio Name</label>
+                            <input id="authName" placeholder="Alex Mercer or Royal Cuts Studio">
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width:100%; margin-top:6px;" id="authSubmit">Sign In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="viewDashboard" class="view" style="display:none;">
+        <section class="dashboard">
+            <div class="wrap">
+                <div class="db-layout">
+
+                    <div class="panel db-sidebar">
+                        <div class="db-identity">
+                            <div class="db-identity-name" id="dbName">—</div>
+                            <span class="role-badge" id="dbBadge">—</span>
+                        </div>
+                        <div class="sidebar-item active">Overview</div>
+                    </div>
+
+                    <div class="db-main">
+
+                        <!-- customer pane -->
+                        <div id="paneCustomer" class="workspace" style="display:none;">
+                            <div class="stats-row">
+                                <div class="panel stat-card">
+                                    <div class="stat-label">Bookings</div>
+                                    <div class="stat-value" id="cStatBookings">0</div>
+                                </div>
+                            </div>
+                            <div class="panel data-panel">
+                                <div class="data-panel-title">Your appointments</div>
+                                <div id="cBookings"></div>
+                            </div>
+                        </div>
+
+                        <!-- barber pane -->
+                        <div id="paneBarber" class="workspace" style="display:none;">
+                            <div class="stats-row">
+                                <div class="panel stat-card">
+                                    <div class="stat-label">Upcoming clients</div>
+                                    <div class="stat-value" id="bStatQueue">0</div>
+                                </div>
+                            </div>
+                            <div class="panel data-panel">
+                                <div class="data-panel-title">Incoming queue</div>
+                                <div id="bQueue"></div>
+                            </div>
+                        </div>
+
+                        <!-- support pane -->
+                        <div id="paneSupport" class="workspace" style="display:none;">
+                            <div class="stats-row">
+                                <div class="panel stat-card">
+                                    <div class="stat-label">Total bookings</div>
+                                    <div class="stat-value" id="sStatBookings">0</div>
+                                </div>
+                                <div class="panel stat-card">
+                                    <div class="stat-label">Registered users</div>
+                                    <div class="stat-value" id="sStatUsers">0</div>
+                                </div>
+                            </div>
+                            <div class="panel data-panel">
+                                <div class="data-panel-title">All bookings</div>
+                                <div id="sBookings"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<!-- BOOKING MODAL -->
+<div class="modal-bg" id="modalBg">
+    <div class="panel modal" id="modalEl">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+
+        <!-- Profile view -->
+        <div id="modalProfile">
+            <div class="modal-cover" id="mCover">
+                <div class="modal-cover-meta">
+                    <div>
+                        <div class="modal-cover-name" id="mName">—</div>
+                        <div class="modal-cover-specialty" id="mSpec">—</div>
+                    </div>
+                    <div class="rating">★ 4.9</div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div>
+                    <div class="modal-about-label">About</div>
+                    <p class="modal-about-text" id="mAbout">—</p>
+                </div>
+                <div>
+                    <div class="modal-about-label" style="margin-bottom:14px;">Services</div>
+                    <div id="mServiceList"></div>
+                    <div class="total-row">
+                        <span class="total-label">Estimated total</span>
+                        <span class="total-amount gold-text" id="mTotal">₹0</span>
+                    </div>
+                    <button class="btn btn-gold" style="width:100%; margin-top:18px;" onclick="openWizard()">Choose a time</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard -->
+        <div class="wizard" id="modalWizard">
+            <div class="wizard-title">Pick a date & time</div>
+
+            <div class="wizard-label">Date</div>
+            <div class="slot-grid" id="wDates"></div>
+
+            <div class="wizard-label">Time</div>
+            <div class="slot-grid" id="wTimes"></div>
+
+            <button class="btn btn-gold" style="width:100%; margin-top:8px;" onclick="confirmBooking()">Confirm booking</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-stack" id="toasts"></div>
+
+<script>
+    // ── DATA ──────────────────────────────────────────────────────────────
+    const SEED_BARBERS = [
+        { id: "barber_royal", shopName: "Royal Cuts", specialty: "Skin Fade & Texture Work", cover: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=600&auto=format&fit=crop", isOpen: true, price: 299, about: "Clean lines, sharp fades, zero compromise. Royal Cuts specialises in modern geometric cuts and skin fades for the detail-obsessed." },
+        { id: "barber_vintage", shopName: "The Vintage Lounge", specialty: "Classic Scissor Cuts", cover: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=600&auto=format&fit=crop", isOpen: true, price: 450, about: "A return to craft. Hot towels, straight razors, and proper conversations. Old-school barbering with a few modern touches." }
+    ];
+
+    const SEED_SERVICES = {
+        "barber_royal": [
+            { id: "r1", name: "Fade & Finish", price: 299 },
+            { id: "r2", name: "Beard Sculpt", price: 149 }
+        ],
+        "barber_vintage": [
+            { id: "v1", name: "Scissor Cut & Style", price: 450 },
+            { id: "v2", name: "Hot Towel Shave", price: 249 }
+        ]
+    };
+
+    // ── STATE ─────────────────────────────────────────────────────────────
+    let users    = JSON.parse(localStorage.getItem('LG_USERS'))    || [];
+    let bookings = JSON.parse(localStorage.getItem('LG_BOOKINGS')) || [];
+    let session  = JSON.parse(localStorage.getItem('LG_SESSION'))  || null;
+    let filterChip = 'all';
+    let currentBarber = null;
+    let cart = { services: [], date: null, time: null };
+    let currentAuthMode = 'login';
+
+    // ── SEED ──────────────────────────────────────────────────────────────
+    function seed() {
+        if (!users.length) {
+            users = [
+                { id: "cust_demo",    email: "customer@demo.com", password: "demo123", role: "customer", name: "Arjun Mehta" },
+                { id: "barber_royal", email: "barber@demo.com",   password: "demo123", role: "barber",   name: "Royal Cuts" },
+                { id: "support_demo", email: "support@demo.com",  password: "demo123", role: "support",  name: "Operations Team" }
+            ];
+            save('LG_USERS', users);
+        }
+        if (!bookings.length) {
+            bookings = [{ id: "bk_001", customerId: "cust_demo", customerName: "Arjun Mehta", barberId: "barber_royal", barberName: "Royal Cuts", services: "Fade & Finish", price: 299, date: "Mon 28", time: "11:30 AM", timestamp: Date.now() }];
+            save('LG_BOOKINGS', bookings);
+        }
+    }
+
+    function save(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+    // ── ROUTING ───────────────────────────────────────────────────────────
+    function goTo(view) {
+        document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+        if (view === 'home') {
+            show('viewHome');
+        } else if (view === 'discovery') {
+            show('viewDiscovery');
+            renderBarbers(SEED_BARBERS);
+        } else if (view === 'auth') {
+            show('viewAuth');
+        } else if (view === 'dashboard') {
+            if (!session) { toast("Please sign in first.", "error"); goTo('auth'); return; }
+            show('viewDashboard');
+            buildDashboard();
+        }
+    }
+
+    function show(id) { document.getElementById(id).style.display = 'block'; }
+
+    // ── NAV SYNC ──────────────────────────────────────────────────────────
+    function syncNav() {
+        const el = document.getElementById('navActions');
+        if (session) {
+            el.innerHTML = `
+                <button class="btn btn-ghost" style="padding:10px 18px;" onclick="goTo('dashboard')">Dashboard</button>
+                <button class="btn btn-gold"  style="padding:10px 18px;" onclick="logout()">Sign out</button>`;
+            const navLinks = document.getElementById('navLinks');
+            if (!document.getElementById('navDashLink')) {
+                const li = document.createElement('li');
+                li.id = 'navDashLink';
+                li.innerHTML = `<a onclick="goTo('dashboard')">Dashboard</a>`;
+                navLinks.appendChild(li);
+            }
+        } else {
+            el.innerHTML = `<button class="btn btn-gold" style="padding:10px 18px;" onclick="goTo('auth')">Sign In</button>`;
+            const l = document.getElementById('navDashLink');
+            if (l) l.remove();
+        }
+    }
+
+    // ── BARBERS ───────────────────────────────────────────────────────────
+    function renderBarbers(list) {
+        const g = document.getElementById('barberGrid');
+        g.innerHTML = '';
+        if (!list.length) {
+            g.innerHTML = `<div style="color:var(--muted); font-size:14px; padding:20px 0; grid-column: 1/-1;">No barbers found for that search.</div>`;
+            return;
+        }
+        list.forEach(b => {
+            const c = document.createElement('div');
+            c.className = 'panel barber-card';
+            c.innerHTML = `
+                <div class="card-cover" style="background-image:url('${b.cover}')">
+                    ${b.isOpen ? `<span class="availability-dot">Available</span>` : ''}
+                </div>
+                <div class="card-body">
+                    <div class="card-meta">
+                        <div>
+                            <div class="card-name">${b.shopName}</div>
+                            <div class="card-specialty">${b.specialty}</div>
+                        </div>
+                        <div class="rating">★ 4.9</div>
+                    </div>
+                    <div class="card-footer">
+                        <div>
+                            <div class="card-price-label">From</div>
+                            <div class="card-price">₹${b.price}</div>
+                        </div>
+                        <button class="btn btn-ghost" style="padding:10px 18px; font-size:13px;" onclick="openModal('${b.id}')">Book</button>
+                    </div>
+                </div>`;
+            g.appendChild(c);
+        });
+    }
+
+    function setChip(c) {
+        filterChip = c;
+        document.getElementById('chipAll').classList.toggle('active', c === 'all');
+        document.getElementById('chipOpen').classList.toggle('active', c === 'open');
+        filterBarbers();
+    }
+
+    function filterBarbers() {
+        const q = document.getElementById('searchInput').value.toLowerCase();
+        let r = SEED_BARBERS.filter(b => b.shopName.toLowerCase().includes(q) || b.specialty.toLowerCase().includes(q));
+        if (filterChip === 'open') r = r.filter(b => b.isOpen);
+        renderBarbers(r);
+    }
+
+    // ── AUTH ──────────────────────────────────────────────────────────────
+    function authMode(mode) {
+        currentAuthMode = mode;
+        goTo('auth');
+        const isSignup = mode === 'signup';
+        document.getElementById('tabLogin').classList.toggle('active', !isSignup);
+        document.getElementById('tabSignup').classList.toggle('active', isSignup);
+        document.getElementById('roleField').style.display = isSignup ? 'block' : 'none';
+        document.getElementById('nameField').style.display = isSignup ? 'block' : 'none';
+        document.getElementById('authSubmit').textContent = isSignup ? 'Create account' : 'Sign in';
+        document.getElementById('authSub').textContent = isSignup ? 'Join LuxeGroom to start booking.' : 'Sign in to book your next appointment.';
+    }
+
+    function submitAuth(e) {
+        e.preventDefault();
+        const email    = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const role     = document.getElementById('authRole').value;
+        const name     = document.getElementById('authName').value.trim();
+
+        if (currentAuthMode === 'signup') {
+            if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                toast("An account with that email already exists.", "error"); return;
+            }
+            const id = role === 'barber' ? `barber_${Date.now()}` : `user_${Date.now()}`;
+            const newUser = { id, email, password, role, name: name || (role === 'barber' ? 'New Studio' : 'New Member') };
+            users.push(newUser);
+            save('LG_USERS', users);
+
+            if (role === 'barber') {
+                SEED_BARBERS.push({ id, shopName: newUser.name, specialty: "Artisan Stylist", cover: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&w=600&auto=format&fit=crop", isOpen: true, price: 350, about: "A new studio — come experience the difference." });
+                SEED_SERVICES[id] = [{ id: `${id}_s1`, name: "Signature Cut", price: 350 }, { id: `${id}_s2`, name: "Profile Trim", price: 199 }];
+            }
+            session = newUser; save('LG_SESSION', session);
+            toast("Account created. Welcome!", "success");
+        } else {
+            const u = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            if (!u) { toast("Incorrect email or password.", "error"); return; }
+            session = u; save('LG_SESSION', session);
+            toast(`Welcome back, ${u.name}.`, "success");
+        }
+
+        syncNav(); goTo('dashboard');
+        ['authEmail','authPassword','authName'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    }
+
+    function logout() {
+        session = null; localStorage.removeItem('LG_SESSION');
+        syncNav(); toast("Signed out.", "success"); goTo('home');
+    }
+
+    // ── DASHBOARD ─────────────────────────────────────────────────────────
+    function buildDashboard() {
+        if (!session) return;
+        bookings = JSON.parse(localStorage.getItem('LG_BOOKINGS')) || [];
+
+        document.getElementById('dbName').textContent  = session.name;
+        const badge = document.getElementById('dbBadge');
+        badge.textContent = session.role;
+        badge.className = `role-badge role-${session.role}`;
+
+        ['paneCustomer','paneBarber','paneSupport'].forEach(id => document.getElementById(id).style.display = 'none');
+
+        if (session.role === 'customer') {
+            show('paneCustomer'); renderCustomer();
+        } else if (session.role === 'barber') {
+            show('paneBarber'); renderBarberDash();
+        } else {
+            show('paneSupport'); renderSupport();
+        }
+    }
+
+    function bookingRow(title, detail, date, time, statusText) {
+        return `<div class="booking-row">
+            <div>
+                <div class="booking-title">${title}</div>
+                <div class="booking-detail">${detail}</div>
+            </div>
+            <div>
+                <span class="booking-time">${date} · ${time}</span>
+                <span class="booking-status">${statusText}</span>
+            </div>
+        </div>`;
+    }
+
+    function emptyState(msg) {
+        return `<div class="empty-state"><p>${msg}</p></div>`;
+    }
+
+    function renderCustomer() {
+        const mine = bookings.filter(b => b.customerId === session.id).sort((a,b) => b.timestamp - a.timestamp);
+        document.getElementById('cStatBookings').textContent = mine.length;
+        document.getElementById('cBookings').innerHTML = mine.length
+            ? mine.map(b => bookingRow(b.barberName, b.services, b.date, b.time, 'Confirmed')).join('')
+            : emptyState("No appointments yet. Find a barber and book your first session.");
+    }
+
+    function renderBarberDash() {
+        const mine = bookings.filter(b => b.barberId === session.id).sort((a,b) => b.timestamp - a.timestamp);
+        document.getElementById('bStatQueue').textContent = mine.length;
+        document.getElementById('bQueue').innerHTML = mine.length
+            ? mine.map(b => bookingRow(b.customerName, b.services, b.date, b.time, 'Confirmed')).join('')
+            : emptyState("Your queue is clear — no upcoming appointments.");
+    }
+
+    function renderSupport() {
+        document.getElementById('sStatBookings').textContent = bookings.length;
+        document.getElementById('sStatUsers').textContent    = users.length;
+        document.getElementById('sBookings').innerHTML = bookings.length
+            ? [...bookings].sort((a,b) => b.timestamp - a.timestamp)
+                .map(b => bookingRow(`${b.barberName} ← ${b.customerName}`, `${b.services} · ₹${b.price}`, b.date, b.time, 'Verified')).join('')
+            : emptyState("No bookings recorded yet.");
+    }
+
+    // ── MODAL ─────────────────────────────────────────────────────────────
+    function openModal(barberId) {
+        if (!session) { toast("Please sign in to book an appointment.", "error"); goTo('auth'); return; }
+        if (session.role !== 'customer') { toast("Bookings are for customers only.", "error"); return; }
+
+        currentBarber = SEED_BARBERS.find(b => b.id === barberId);
+        cart = { services: [], date: null, time: null };
+
+        document.getElementById('mName').textContent  = currentBarber.shopName;
+        document.getElementById('mSpec').textContent  = currentBarber.specialty;
+        document.getElementById('mAbout').textContent = currentBarber.about;
+        document.getElementById('mCover').style.backgroundImage = `url('${currentBarber.cover}')`;
+
+        const listEl = document.getElementById('mServiceList');
+        listEl.innerHTML = '';
+        (SEED_SERVICES[barberId] || []).forEach(s => {
+            const row = document.createElement('div');
+            row.className = 'panel service-row';
+            row.id = `sr-${s.id}`;
+            row.innerHTML = `
+                <div style="display:flex; align-items:center;">
+                    <div class="service-check"></div>
+                    <span class="service-name">${s.name}</span>
+                </div>
+                <span class="service-price">₹${s.price}</span>`;
+            row.onclick = () => toggleService(s, row);
+            listEl.appendChild(row);
+        });
+
+        document.getElementById('mTotal').textContent = '₹0';
+        document.getElementById('modalProfile').style.display = 'block';
+        document.getElementById('modalWizard').classList.remove('active');
+        document.getElementById('modalBg').classList.add('open');
+    }
+
+    function toggleService(s, row) {
+        const i = cart.services.findIndex(x => x.id === s.id);
+        if (i > -1) { cart.services.splice(i, 1); row.classList.remove('selected'); }
+        else        { cart.services.push(s);       row.classList.add('selected'); }
+        document.getElementById('mTotal').textContent = `₹${cart.services.reduce((a,c) => a+c.price, 0)}`;
+    }
+
+    function openWizard() {
+        if (!cart.services.length) { toast("Select at least one service to continue.", "error"); return; }
+
+        document.getElementById('modalProfile').style.display = 'none';
+        document.getElementById('modalWizard').classList.add('active');
+
+        const dates = ["Mon 28", "Tue 29", "Wed 30"];
+        const times = ["10:00 AM", "11:30 AM", "02:00 PM", "04:30 PM"];
+        cart.date = dates[0]; cart.time = times[0];
+
+        buildSlots('wDates', dates, 'date');
+        buildSlots('wTimes', times, 'time');
+    }
+
+    function buildSlots(containerId, items, key) {
+        const c = document.getElementById(containerId);
+        c.innerHTML = '';
+        items.forEach((val, i) => {
+            const s = document.createElement('div');
+            s.className = 'slot' + (i === 0 ? ' selected' : '');
+            s.textContent = val;
+            s.onclick = () => {
+                c.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
+                s.classList.add('selected');
+                cart[key] = val;
+            };
+            c.appendChild(s);
+        });
+    }
+
+    function confirmBooking() {
+        const record = {
+            id: `bk_${Date.now()}`,
+            customerId:   session.id,
+            customerName: session.name,
+            barberId:     currentBarber.id,
+            barberName:   currentBarber.shopName,
+            services:     cart.services.map(s => s.name).join(', '),
+            price:        cart.services.reduce((a,c) => a+c.price, 0),
+            date:         cart.date,
+            time:         cart.time,
+            timestamp:    Date.now()
+        };
+        bookings.push(record);
+        save('LG_BOOKINGS', bookings);
+        toast(`Booked at ${currentBarber.shopName} — ${record.date} at ${record.time}.`, "success");
+        closeModal();
+        goTo('dashboard');
+    }
+
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+    // ── TOAST ─────────────────────────────────────────────────────────────
+    function toast(msg, type = 'success') {
+        const stack = document.getElementById('toasts');
+        const el = document.createElement('div');
+        el.className = `toast${type === 'error' ? ' error' : ''}`;
+        const color = type === 'success' ? 'var(--success)' : 'var(--error)';
+        el.innerHTML = `<div class="toast-dot" style="background:${color}"></div><span>${msg}</span>`;
+        stack.appendChild(el);
+        setTimeout(() => {
+            el.style.transition = 'opacity 0.3s, transform 0.3s';
+            el.style.opacity = '0'; el.style.transform = 'translateX(110%)';
+            setTimeout(() => el.remove(), 350);
+        }, 4000);
+    }
+
+    // ── INIT ──────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        seed(); syncNav(); goTo('home');
+    });
+</script>
+</body>
+</html>
